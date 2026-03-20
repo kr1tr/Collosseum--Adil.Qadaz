@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Colosseum: Architectural Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --text: #ffffff;
+            --accent: #666666;
+            --line: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            display: block;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px; /* Телефон үшін padding азайтылды */
+            width: 100%;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: transparent;
+            padding: 30px;
+            border-left: 1px solid var(--line);
+        }
+
+        .title-slide h1 {
+            font-size: clamp(2.5rem, 10vw, 5.5rem); /* Экранға қарай бейімделетін өлшем */
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 0;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .slide-num {
+            font-size: 0.65rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 4px;
+        }
+
+        .content {
+            font-weight: 300;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            color: #dddddd;
+            max-width: 800px;
+        }
+
+        .highlight {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .author-info {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            text-align: left;
+        }
+
+        .geometric-shape {
+            width: 60px;
+            height: 1px;
+            background: var(--text);
+            margin: 25px 0;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            border-left: 1px solid var(--line);
+            font-size: 0.9rem;
+        }
+
+        /* Телефонға арналған арнайы түзетулер */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+                border-left: none; /* Телефонда жиекті алып тастау орын үнемдейді */
+                border-top: 1px solid var(--line);
+            }
+            .grid-info, .author-info {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <section>
+        <div class="container title-slide" style="border: none;">
+            <span class="slide-num">01 / 10</span>
+            <h1>COLOSSEUM</h1>
+            <div class="geometric-shape" style="margin: 30px auto;"></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">02 / 10</span>
+            <h2>Тарих және саяси мән</h2>
+            <div class="grid-info">
+                <p class="content">Құрылысы біздің заманымыздың <span class="highlight">72 жылы</span> басталып, 80 жылы аяқталды. Жоба Иерусалим соғысынан түскен қаражат есебінен қаржыландырылды.</p>
+                <p class="content">Ресми атауы — <span class="highlight">Флавий амфитеатры</span>. Ол Рим империясының қуаты мен императорлардың халыққа деген жомарттығының символына айналды.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">03 / 10</span>
+            <h2>Математикалық дәлдік</h2>
+            <div class="grid-info">
+                <div class="content">
+                    Амфитеатрдың негізі — геометриялық <span class="highlight">эллипс</span>. Бұл пішін статикалық жүктемені тең бөлуге және акустиканы жақсартуға мүмкіндік берді.
+                </div>
+                <ul class="content">
+                    <li>Ұзындығы: 188 метр</li>
+                    <li>Ені: 156 метр</li>
+                    <li>Биіктігі: 48.5 метр</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">04 / 10</span>
+            <h2>Классикалық ордерлер</h2>
+            <p class="content">Колизей фасады — антикалық сәулет энциклопедиясы. Төменнен жоғары қарай ордерлердің иерархиялық орналасуы визуалды тепе-теңдік сақтайды:</p>
+            <div class="grid-info">
+                <div class="content">1. <span class="highlight">Дорий:</span> Төменгі деңгей, мықтылық.</div>
+                <div class="content">2. <span class="highlight">Ионий:</span> Ортаңғы деңгей, әсемдік.</div>
+                <div class="content">3. <span class="highlight">Коринф:</span> Жоғарғы деңгей, сән.</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">05 / 10</span>
+            <h2>Аркалар мен Күмбездер</h2>
+            <p class="content">Қаңқа <span class="highlight">80 ірі аркадан</span> тұрады. Бұл жүйе салмақты азайтып, ғимаратты сейсмикалық төзімді етті. Бетон мен күйдірілген кірпіш комбинациясы оған ерекше беріктік берді.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">06 / 10</span>
+            <h2>Гипогей: Күрделі механизм</h2>
+            <div class="grid-info">
+                <p class="content">Арена астында гладиаторлар мен аңдарға арналған камералар, тоннельдер мен қоймалар желісі орналасқан. Бұл — ежелгі технологиялық хаб.</p>
+                <p class="content">Мұнда <span class="highlight">28 лифт жүйесі</span> жұмыс істеген. Олар гладиаторларды аренаға кенеттен шығаруға мүмкіндік беретін арқандар арқылы басқарылды.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">07 / 10</span>
+            <h2>Эвакуация және басқару</h2>
+            <p class="content">Сыйымдылығы <span class="highlight">50 000 - 80 000</span> адам. 80 кіреберістің арқасында көрермендер 15 минут ішінде сыртқа шыға алған. Бұл стандарттар қазіргі стадиондарда әлі де қолданылады.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">08 / 10</span>
+            <h2>Велариум: Климаттық шешім</h2>
+            <p class="content">Көрермендер үшін үлкен кенеп шатыр — <span class="highlight">Велариум</span> тартылатын. Оны басқару үшін теңіз матростары тартылды. Ол аптап ыстықтан қорғап, амфитеатр ішінде қолайлы микроклимат қалыптастырды.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">09 / 10</span>
+            <h2>Мәңгілік архитектура</h2>
+            <p class="content">Колизей — классикалық архитектураның алтын стандарты. Ол Қайта өрлеу дәуірінің сәулетшілеріне үлкен әсер етті. Бүгінде ЮНЕСКО қорғауындағы Әлемнің жаңа жеті кереметінің бірі.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="slide-num">10 / 10</span>
+            <h2>Қорытынды</h2>
+            <p class="content" style="font-size: 1.1rem; color: #fff;">Архитектура — уақытты жеңудің амалы. Колизей адамзат ақыл-ойының шексіздігін көрсетеді. Бұл нысан — менің болашақ кәсібімдегі басты шабыт көзі.</p>
+            <div class="geometric-shape"></div>
+            <div class="author-info">
+                <div>
+                    <strong>Автор:</strong> Мұқанбетжан Әділ<br>
+                    <strong>Оқу орны:</strong> Qadaz media
+                </div>
+                <div>
+                    <strong>Топ:</strong> Архитектура<br>
+                    <strong>Оқуға түсу:</strong> ЕНУ (Астана)
+                </div>
+            </div>
+            <p style="margin-top: 30px; letter-spacing: 5px; opacity: 0.2; font-size: 0.6rem; text-align: center;">PRESENTATION END</p>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init(); 
+        }
+
+        let particles = [];
+        let rotation = 0;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 0.8 + 0.2; 
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.z = Math.random() * 2 + 0.5; 
+            }
+            update() {
+                this.x += this.speedX + (mouseX * 0.006 * this.z);
+                this.y += this.speedY + (mouseY * 0.006 * this.z);
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${0.4 + (this.z * 0.15)})`; 
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = [];
+            let count = window.innerWidth < 600 ? 80 : 180; // Телефонда ресурсты үнемдеу
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+
+            ctx.save();
+            ctx.translate(canvas.width / 2 + (mouseX * 15), canvas.height / 2 + (mouseY * 15));
+            ctx.rotate(rotation);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)'; 
+            ctx.lineWidth = 0.8;
+
+            let modelSize = window.innerWidth < 600 ? 0.6 : 1; // Телефонда модельді кішірейту
+
+            for (let i = 0; i < 10; i++) {
+                ctx.beginPath();
+                ctx.ellipse(0, -i * 12 * modelSize, (280 - (i * 10)) * modelSize, (140 - (i * 5)) * modelSize, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                for (let j = 0; j < 12; j++) {
+                    const angle = (j / 12) * Math.PI * 2;
+                    const x = Math.cos(angle) * (280 - (i * 10)) * modelSize;
+                    const y = Math.sin(angle) * (140 - (i * 5)) * modelSize;
+                    ctx.moveTo(x, y - (i * 12 * modelSize));
+                    ctx.lineTo(x, y - (i * 12 * modelSize) + (12 * modelSize));
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+            rotation += 0.001;
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        // Телефондағы қимылды (touch) бақылау
+        window.addEventListener('touchmove', (e) => {
+            mouseX = (e.touches[0].clientX / window.innerWidth) - 0.5;
+            mouseY = (e.touches[0].clientY / window.innerHeight) - 0.5;
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        resizeCanvas();
+        animate();
+    </script>
+</body>
+</html>
